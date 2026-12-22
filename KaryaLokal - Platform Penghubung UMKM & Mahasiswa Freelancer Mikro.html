@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaryaLokal — Penghubung UMKM Lokal & Mahasiswa Freelancer Mikro</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ================= HEADER & NAVIGASI ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                <!-- Logo & Brand -->
+                <button onclick="switchTab('jelajahi')" class="flex items-center gap-2.5 text-left group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-200 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-lg font-extrabold tracking-tight text-slate-900">Karya<span class="text-emerald-600">Lokal</span></span>
+                        <p class="text-[11px] text-slate-500 -mt-1 hidden sm:block">UMKM × Mahasiswa Freelancer</p>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden lg:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <button id="nav-jelajahi" onclick="switchTab('jelajahi')" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+                        Jelajahi Proyek (Sisi B)
+                    </button>
+                    <button id="nav-umkm" onclick="switchTab('umkm')" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+                        Pasang & Kelola Tugas (Sisi A)
+                    </button>
+                    <button id="nav-portofolio" onclick="switchTab('portofolio')" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+                        Portofolio & Progres
+                    </button>
+                    <button id="nav-skema" onclick="switchTab('skema')" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+                        Skema Biaya & BMC
+                    </button>
+                </nav>
+
+                <!-- Badge Info Mahasiswa -->
+                <button onclick="switchTab('portofolio')" class="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-xs px-3 py-2 rounded-xl border border-emerald-200 transition-colors shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="hidden sm:inline">Progres Saya</span>
+                    <span id="nav-progress-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold bg-emerald-600 text-white rounded-full">0</span>
+                </button>
+            </div>
+
+            <!-- Mobile & Tablet Navigation Tabs -->
+            <div class="flex lg:hidden items-center gap-1.5 pb-2.5 overflow-x-auto">
+                <button id="mnav-jelajahi" onclick="switchTab('jelajahi')" class="mnav-tab px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all">Jelajahi (Sisi B)</button>
+                <button id="mnav-umkm" onclick="switchTab('umkm')" class="mnav-tab px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all">Kelola UMKM (Sisi A)</button>
+                <button id="mnav-portofolio" onclick="switchTab('portofolio')" class="mnav-tab px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all">Portofolio & Progres</button>
+                <button id="mnav-skema" onclick="switchTab('skema')" class="mnav-tab px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all">Skema & BMC</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- TAB 1: JELAJAHI PROYEK (MAHASISWA / SISI B)                      -->
+        <!-- ---------------------------------------------------------------- -->
+        <section id="tab-jelajahi" class="tab-section animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 via-teal-700 to-slate-800 text-white p-6 sm:p-10 mb-8 shadow-xl shadow-emerald-100">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-4 border border-white/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                        Gratis untuk mahasiswa • Pembayaran aman berbasis milestone
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+                        Bantu UMKM Lokal Naik Kelas, Bangun Portofolio Nyata Anda
+                    </h1>
+                    <p class="text-emerald-100 text-sm sm:text-base mb-6 max-w-2xl">
+                        Kerjakan proyek mikro seperti foto produk, desain menu, rapikan katalog marketplace, atau pembukuan sederhana dengan tahapan <em>milestone</em> yang jelas dan transparan.
+                    </p>
+
+                    <!-- Search Bar -->
+                    <div class="bg-white rounded-2xl p-2 shadow-lg flex flex-col sm:flex-row gap-2">
+                        <div class="flex-1 flex items-center gap-2.5 px-3 py-2">
+                            <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+                            </svg>
+                            <input id="search-input" type="text" oninput="renderProjects()" placeholder="Cari judul tugas, nama UMKM, atau kata kunci..." class="w-full text-slate-800 placeholder-slate-400 text-sm focus:outline-none">
+                        </div>
+                        <button onclick="renderProjects()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors shrink-0">
+                            Cari Proyek
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1" id="category-filters"></div>
+                <p id="projects-count" class="text-xs sm:text-sm text-slate-500 font-medium shrink-0">Menampilkan proyek...</p>
+            </div>
+
+            <!-- Grid Katalog Proyek -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Empty State -->
+            <div id="projects-empty" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">🔍</div>
+                <h3 class="text-base font-bold text-slate-800 mb-1">Proyek tidak ditemukan</h3>
+                <p class="text-xs text-slate-500 mb-4">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+                <button onclick="resetFilters()" class="px-4 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-xl hover:bg-emerald-700 transition-colors">
+                    Reset Filter
+                </button>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- TAB 2: PASANG & KELOLA TUGAS (UMKM / SISI A)                     -->
+        <!-- ---------------------------------------------------------------- -->
+        <section id="tab-umkm" class="tab-section hidden animate-fade-in">
+            <div class="mb-6">
+                <h2 class="text-2xl font-extrabold text-slate-900">Dasbor UMKM — Pasang & Kelola Tugas</h2>
+                <p class="text-sm text-slate-500 mt-1">Buat tugas mikro dengan pembagian milestone jelas, tinjau hasil mahasiswa, dan setujui pencairan.</p>
+            </div>
+
+            <!-- Statistik Ringkas -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Proyek</p>
+                        <p id="stat-total-projects" class="text-2xl font-extrabold text-slate-900">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Milestone Selesai</p>
+                        <p id="stat-done-milestones" class="text-2xl font-extrabold text-emerald-600">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Biaya Admin (5%)</p>
+                        <p id="stat-admin-fee" class="text-2xl font-extrabold text-slate-900">Rp 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Form + Daftar Proyek UMKM -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Form Tambah Proyek Baru -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sticky top-24">
+                        <h3 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">+</span>
+                            Pasang Proyek Mikro Baru
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-5">Proyek langsung tersimpan di localStorage dan tampil di katalog mahasiswa.</p>
+
+                        <form id="add-project-form" onsubmit="handleAddProject(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Tugas *</label>
+                                <input id="new-title" type="text" required placeholder="Contoh: Desain Menu Minuman & Banner Kasir" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama UMKM *</label>
+                                    <input id="new-umkm" type="text" required placeholder="Contoh: Kopi Sudut" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
+                                    <select id="new-category" required class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <option value="Foto Produk">Foto Produk</option>
+                                        <option value="Desain Menu">Desain Menu</option>
+                                        <option value="Katalog Marketplace">Katalog Marketplace</option>
+                                        <option value="Pembukuan Sederhana">Pembukuan Sederhana</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Total Anggaran (Rp) *</label>
+                                    <input id="new-budget" type="number" min="20000" step="5000" required placeholder="200000" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Milestone *</label>
+                                    <select id="new-milestones" required class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <option value="1">1 Milestone (Langsung Final)</option>
+                                        <option value="2" selected>2 Milestone (Draft & Final)</option>
+                                        <option value="3">3 Milestone (Konsep, Revisi, Final)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Brief *</label>
+                                <textarea id="new-desc" rows="3" required placeholder="Jelaskan kebutuhan, ukuran/format file, atau target hasil kerja..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm py-3 rounded-xl shadow-md shadow-emerald-100 transition-colors">
+                                Tayangkan Proyek Mikro
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Daftar Proyek Milik UMKM -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Daftar Proyek UMKM</h3>
+                            <span class="text-xs font-medium text-slate-500">Klik "Tinjau Milestone" untuk menyetujui hasil</span>
+                        </div>
+                        <div id="umkm-projects-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- TAB 3: PORTOFOLIO & PROGRES (MAHASISWA)                          -->
+        <!-- ---------------------------------------------------------------- -->
+        <section id="tab-portofolio" class="tab-section hidden animate-fade-in">
+            <div class="mb-6">
+                <h2 class="text-2xl font-extrabold text-slate-900">Portofolio & Progres Mahasiswa</h2>
+                <p class="text-sm text-slate-500 mt-1">Pantau tugas yang sedang dikerjakan, kirim hasil milestone, dan lihat portofolio terverifikasi otomatis.</p>
+            </div>
+
+            <!-- Proyek Sedang Dikerjakan -->
+            <div class="mb-10">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    <h3 class="text-lg font-bold text-slate-900">Sedang Dikerjakan</h3>
+                    <span id="count-active-work" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">0</span>
+                </div>
+                <div id="active-work-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- Portofolio Otomatis (Proyek Selesai) -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <h3 class="text-lg font-bold text-slate-900">Portofolio Terverifikasi (Selesai)</h3>
+                    <span id="count-portfolio" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">0</span>
+                </div>
+                <div id="portfolio-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- TAB 4: SKEMA BIAYA & BMC                                         -->
+        <!-- ---------------------------------------------------------------- -->
+        <section id="tab-skema" class="tab-section hidden animate-fade-in">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 mb-3">
+                    Model Monetisasi Milestone-Based
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+                    Skema Biaya Transparan & Ringkasan BMC
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    UMKM hanya membayar biaya administrasi kecil <strong>5% per milestone yang selesai dan disetujui</strong>. Mahasiswa <strong>100% gratis</strong> tanpa potongan.
+                </p>
+            </div>
+
+            <!-- Simulasi Kalkulator Biaya Admin -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">🧮</span>
+                    Kalkulator Biaya Administrasi Interaktif
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="calc-budget" class="block text-xs font-semibold text-slate-700 mb-1">Total Anggaran Proyek (Rp)</label>
+                            <input id="calc-budget" type="number" value="200000" min="10000" step="10000" oninput="updateCalculator()" class="w-full px-4 py-3 text-base font-bold text-slate-900 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="calc-steps" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Tahap Milestone</label>
+                            <select id="calc-steps" onchange="updateCalculator()" class="w-full px-4 py-3 text-sm font-semibold text-slate-800 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="1">1 Milestone</option>
+                                <option value="2" selected>2 Milestone</option>
+                                <option value="3">3 Milestone</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Nilai per Milestone (diterima Mahasiswa)</span>
+                            <span id="res-per-ms" class="font-bold text-slate-900">Rp 100.000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Biaya Admin per Milestone (5%)</span>
+                            <span id="res-fee-per-ms" class="font-bold text-emerald-700">Rp 5.000</span>
+                        </div>
+                        <div class="flex justify-between border-t border-slate-200 pt-2">
+                            <span class="text-slate-600">Total Biaya Admin Proyek (5%)</span>
+                            <span id="res-total-fee" class="font-bold text-emerald-700">Rp 10.000</span>
+                        </div>
+                        <div class="flex justify-between text-base font-extrabold text-slate-900 border-t border-slate-200 pt-2">
+                            <span>Total Dibayar UMKM</span>
+                            <span id="res-total-umkm" class="text-emerald-600">Rp 210.000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan BMC Singkat -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 mb-2">Platform Multisisi</span>
+                    <h4 class="font-bold text-slate-900 mb-2">Efek Jaringan Lintas Sisi</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Menghubungkan <strong>Sisi A (UMKM Lokal)</strong> dan <strong>Sisi B (Mahasiswa Freelancer Mikro)</strong>. Makin banyak UMKM memasang tugas, makin banyak portofolio nyata untuk mahasiswa; makin banyak talenta tersedia, makin cepat UMKM terbantu.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-2">Arus Pendapatan</span>
+                    <h4 class="font-bold text-slate-900 mb-2">Biaya Transaksi Berbasis Milestone</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Sesuai Tabel 19.2 (Øverby & Audestad, 2021), KaryaLokal memakai kombinasi <strong>komisi transaksi (5% per milestone selesai)</strong> yang dibayar UMKM dan <strong>freemium (gratis)</strong> bagi mahasiswa untuk memicu pasokan talenta.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-2">Alur Nilai</span>
+                    <h4 class="font-bold text-slate-900 mb-2">Minim Risiko bagi Kedua Pihak</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Pembayaran dipecah menjadi 1–3 tahap milestone. UMKM hanya menyetujui pencairan jika hasil sesuai brief, sementara mahasiswa mendapat kejelasan ruang lingkup kerja serta portofolio terverifikasi otomatis.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© 2026 <strong class="text-slate-700">KaryaLokal</strong> — Simulasi Platform Bisnis Digital UMKM × Mahasiswa.</p>
+            <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-semibold transition-colors">
+                Reset Demo
+            </button>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL INTERAKTIF MILESTONE & PEMBAYARAN ================= -->
+    <div id="milestone-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl animate-fade-in">
+            <!-- Header Modal -->
+            <div id="modal-header" class="relative p-6 text-white rounded-t-3xl bg-gradient-to-br from-emerald-600 to-teal-700">
+                <button onclick="closeMilestoneModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors">
+                    ✕
+                </button>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span id="modal-category" class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold"></span>
+                    <span id="modal-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+                </div>
+                <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold leading-snug"></h3>
+                <p id="modal-umkm" class="text-sm text-emerald-100 mt-1"></p>
+            </div>
+
+            <!-- Isi Modal -->
+            <div class="p-6 space-y-5">
+                <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+                <!-- Ringkasan Anggaran & Biaya Admin 5% -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                    <div>
+                        <span class="block text-[11px] font-semibold text-slate-500 uppercase">Anggaran Proyek</span>
+                        <span id="modal-budget" class="text-base font-extrabold text-slate-900"></span>
+                    </div>
+                    <div>
+                        <span class="block text-[11px] font-semibold text-slate-500 uppercase">Biaya Admin (5%)</span>
+                        <span id="modal-admin-fee" class="text-base font-extrabold text-emerald-700"></span>
+                    </div>
+                    <div>
+                        <span class="block text-[11px] font-semibold text-slate-500 uppercase">Total Dibayar UMKM</span>
+                        <span id="modal-total-umkm" class="text-base font-extrabold text-teal-700"></span>
+                    </div>
+                </div>
+
+                <!-- Tahapan Milestone -->
+                <div>
+                    <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wide mb-3">Tahapan Milestone</h4>
+                    <div id="modal-milestones-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Tombol Aksi Utama (Misal: Ambil Proyek) -->
+                <div id="modal-footer-actions" class="pt-2 border-t border-slate-100 flex flex-col-reverse sm:flex-row gap-2.5"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        const STORAGE_KEY = 'karyalokal_projects_v1';
+
+        const CATEGORIES = ['Semua', 'Foto Produk', 'Desain Menu', 'Katalog Marketplace', 'Pembukuan Sederhana'];
+
+        const CATEGORY_META = {
+            'Foto Produk': { icon: '📸', gradient: 'from-emerald-600 to-teal-600', badge: 'bg-emerald-100 text-emerald-800' },
+            'Desain Menu': { icon: '🍽️', gradient: 'from-teal-600 to-cyan-600', badge: 'bg-teal-100 text-teal-800' },
+            'Katalog Marketplace': { icon: '🛍️', gradient: 'from-slate-700 to-emerald-700', badge: 'bg-slate-200 text-slate-800' },
+            'Pembukuan Sederhana': { icon: '📒', gradient: 'from-emerald-700 to-slate-800', badge: 'bg-amber-100 text-amber-800' }
+        };
+
+        // Helper membuat tahapan milestone default sesuai jumlah (1-3)
+        function buildMilestones(count, totalBudget, presetStatuses = []) {
+            const labelsByCount = {
+                1: ['Finalisasi & Penyerahan Hasil'],
+                2: ['Draft / Konsep Awal', 'Finalisasi & Revisi'],
+                3: ['Konsep Awal', 'Revisi & Penyempurnaan', 'Finalisasi & Penyerahan']
+            };
+            const labels = labelsByCount[count] || labelsByCount[2];
+            const perAmount = Math.round(totalBudget / labels.length);
+
+            return labels.map((label, idx) => {
+                const isLast = idx === labels.length - 1;
+                const amount = isLast ? totalBudget - perAmount * (labels.length - 1) : perAmount;
+                return {
+                    id: 'ms-' + (idx + 1),
+                    title: `Milestone ${idx + 1}: ${label}`,
+                    amount,
+                    adminFee: Math.round(amount * 0.05),
+                    status: presetStatuses[idx] || 'Menunggu Dikerjakan' // 'Menunggu Dikerjakan' | 'Menunggu Persetujuan' | 'Selesai'
+                };
+            });
+        }
+
+        // Seed data awal realistis UMKM Indonesia
+        function getSeedProjects() {
+            return [
+                {
+                    id: 'kl-1',
+                    title: 'Desain Menu Cetak & Digital Kopi Sudut',
+                    umkmName: 'Kopi Sudut',
+                    category: 'Desain Menu',
+                    budget: 180000,
+                    description: 'Membuat desain menu 2 halaman ukuran A4 untuk cetak laminating dan versi vertikal untuk story Instagram. Warna hangat bernuansa cokelat & hijau.',
+                    status: 'Terbuka', // 'Terbuka' | 'Sedang Dikerjakan' | 'Selesai'
+                    studentName: '',
+                    milestones: buildMilestones(2, 180000)
+                },
+                {
+                    id: 'kl-2',
+                    title: 'Foto Produk 10 Lauk Kemasan Vakum',
+                    umkmName: 'Warung Mbak Sari',
+                    category: 'Foto Produk',
+                    budget: 250000,
+                    description: 'Foto produk makanan siap saji (rendang, sambal goreng, ayam ungkep) dengan pencahayaan bersih dan background minimalis siap unggah ke WhatsApp Business.',
+                    status: 'Sedang Dikerjakan',
+                    studentName: 'Mahasiswa (Anda)',
+                    milestones: buildMilestones(2, 250000, ['Menunggu Persetujuan', 'Menunggu Dikerjakan'])
+                },
+                {
+                    id: 'kl-3',
+                    title: 'Rapikan Katalog 35 Produk Sembako Online',
+                    umkmName: 'Toko Kelontong Berkah',
+                    category: 'Katalog Marketplace',
+                    budget: 150000,
+                    description: 'Merapikan judul produk, kategori, berat, dan deskripsi singkat 35 produk harian agar mudah dicari pelanggan di marketplace lokal.',
+                    status: 'Terbuka',
+                    studentName: '',
+                    milestones: buildMilestones(3, 150000)
+                },
+                {
+                    id: 'kl-4',
+                    title: 'Template Pembukuan Arus Kas Bulanan',
+                    umkmName: 'Pengrajin Anyaman Mandiri',
+                    category: 'Pembukuan Sederhana',
+                    budget: 200000,
+                    description: 'Membuat template pencatatan pemasukan, bahan baku rotan, dan laba rugi sederhana menggunakan spreadsheet agar mudah diisi sendiri oleh pemilik.',
+                    status: 'Selesai',
+                    studentName: 'Mahasiswa (Anda)',
+                    milestones: buildMilestones(2, 200000, ['Selesai', 'Selesai'])
+                }
+            ];
+        }
+
+        // State
+        let projects = loadProjects();
+        let selectedCategory = 'Semua';
+        let activeModalProjectId = null;
+
+        function loadProjects() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {
+                console.error('Gagal membaca localStorage:', e);
+            }
+            const seed = getSeedProjects();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+        }
+
+        function saveProjects() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+            updateProgressBadge();
+        }
+
+        function resetDemoData() {
+            projects = getSeedProjects();
+            saveProjects();
+            renderAll();
+            showToast('Data demo berhasil direset ke kondisi awal.', 'info');
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        // --- NAVIGASI ---
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+            });
+            const desktopBtn = document.getElementById('nav-' + tab);
+            if (desktopBtn) {
+                desktopBtn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
+                desktopBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+            }
+
+            document.querySelectorAll('.mnav-tab').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const mobileBtn = document.getElementById('mnav-' + tab);
+            if (mobileBtn) {
+                mobileBtn.classList.add('bg-emerald-600', 'text-white');
+                mobileBtn.classList.remove('bg-slate-100', 'text-slate-600');
+            }
+
+            renderAll();
+        }
+
+        function updateProgressBadge() {
+            const count = projects.filter(p => p.status === 'Sedang Dikerjakan' || p.status === 'Selesai').length;
+            document.getElementById('nav-progress-badge').textContent = count;
+        }
+
+        function renderAll() {
+            renderCategoryFilters();
+            renderProjects();
+            renderUmkmDashboard();
+            renderPortfolioTab();
+            updateProgressBadge();
+        }
+
+        // --- TAB 1: JELAJAHI PROYEK (MAHASISWA / SISI B) ---
+        function renderCategoryFilters() {
+            const el = document.getElementById('category-filters');
+            el.innerHTML = CATEGORIES.map(cat => {
+                const active = cat === selectedCategory;
+                return `
+                    <button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-all ${
+                        active
+                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                            : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-300 hover:text-emerald-700'
+                    }">${cat}</button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            selectedCategory = cat;
+            renderCategoryFilters();
+            renderProjects();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            selectedCategory = 'Semua';
+            renderCategoryFilters();
+            renderProjects();
+        }
+
+        function getStatusBadgeClass(status) {
+            if (status === 'Terbuka') return 'bg-emerald-100 text-emerald-800';
+            if (status === 'Sedang Dikerjakan') return 'bg-amber-100 text-amber-800';
+            return 'bg-teal-100 text-teal-800';
+        }
+
+        function renderProjects() {
+            const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+            const filtered = projects.filter(p => {
+                const matchCat = selectedCategory === 'Semua' || p.category === selectedCategory;
+                const matchQ = !q || p.title.toLowerCase().includes(q) || p.umkmName.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            document.getElementById('projects-count').textContent = `Menampilkan ${filtered.length} proyek mikro`;
+            const grid = document.getElementById('projects-grid');
+            const empty = document.getElementById('projects-empty');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const meta = CATEGORY_META[p.category] || { icon: '💼', gradient: 'from-slate-600 to-slate-800' };
+                const doneMs = p.milestones.filter(m => m.status === 'Selesai').length;
+                return `
+                    <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col">
+                        <div class="p-4 bg-gradient-to-br ${meta.gradient} text-white flex items-center justify-between">
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 backdrop-blur">${meta.icon} ${p.category}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-slate-800">${p.status}</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-emerald-700 mb-1">${p.umkmName}</p>
+                                <h3 class="text-base font-bold text-slate-900 leading-snug mb-2">${p.title}</h3>
+                                <p class="text-xs text-slate-500 line-clamp-2 mb-4">${p.description}</p>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 mb-3 border border-slate-100">
+                                    <span>📋 <strong>${p.milestones.length}</strong> Milestone</span>
+                                    <span class="text-emerald-700 font-semibold">${doneMs}/${p.milestones.length} selesai</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                                    <div>
+                                        <span class="block text-[10px] text-slate-400 uppercase font-semibold">Anggaran Total</span>
+                                        <span class="text-base font-extrabold text-slate-900">${formatRupiah(p.budget)}</span>
+                                    </div>
+                                    <button onclick="openMilestoneModal('${p.id}')" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                                        p.status === 'Terbuka'
+                                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                                            : 'bg-slate-100 hover:bg-slate-200 text-slate-800'
+                                    }">
+                                        ${p.status === 'Terbuka' ? 'Ambil Proyek' : 'Lihat Milestone'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // --- TAB 2: DASBOR UMKM (SISI A) ---
+        function renderUmkmDashboard() {
+            let doneMilestones = 0;
+            let totalAdminFee = 0;
+            projects.forEach(p => {
+                p.milestones.forEach(m => {
+                    if (m.status === 'Selesai') {
+                        doneMilestones++;
+                        totalAdminFee += m.adminFee;
+                    }
+                });
+            });
+
+            document.getElementById('stat-total-projects').textContent = projects.length;
+            document.getElementById('stat-done-milestones').textContent = doneMilestones;
+            document.getElementById('stat-admin-fee').textContent = formatRupiah(totalAdminFee);
+
+            const list = document.getElementById('umkm-projects-list');
+            if (projects.length === 0) {
+                list.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">Belum ada proyek UMKM. Silakan pasang proyek baru di form sebelah kiri.</p>`;
+                return;
+            }
+
+            list.innerHTML = projects.map(p => {
+                const pendingApproval = p.milestones.filter(m => m.status === 'Menunggu Persetujuan').length;
+                const doneCount = p.milestones.filter(m => m.status === 'Selesai').length;
+                return `
+                    <div class="p-4 rounded-2xl border ${pendingApproval > 0 ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${getStatusBadgeClass(p.status)}">${p.status}</span>
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${p.category}</span>
+                                ${pendingApproval > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-white">${pendingApproval} perlu disetujui</span>` : ''}
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm truncate">${p.title}</h4>
+                            <p class="text-xs text-slate-500">${p.umkmName} • ${formatRupiah(p.budget)} • ${doneCount}/${p.milestones.length} milestone selesai</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="openMilestoneModal('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
+                                Tinjau Milestone
+                            </button>
+                            <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors">
+                                Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleAddProject(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-title').value.trim();
+            const umkmName = document.getElementById('new-umkm').value.trim();
+            const category = document.getElementById('new-category').value;
+            const budget = Number(document.getElementById('new-budget').value);
+            const msCount = Number(document.getElementById('new-milestones').value);
+            const description = document.getElementById('new-desc').value.trim();
+
+            const newProject = {
+                id: 'kl-' + Date.now(),
+                title,
+                umkmName,
+                category,
+                budget,
+                description,
+                status: 'Terbuka',
+                studentName: '',
+                milestones: buildMilestones(msCount, budget)
+            };
+
+            projects.unshift(newProject);
+            saveProjects();
+            document.getElementById('add-project-form').reset();
+            renderAll();
+            showToast(`Proyek "${title}" berhasil ditayangkan!`, 'success');
+        }
+
+        function deleteProject(id) {
+            const p = projects.find(item => item.id === id);
+            if (!p) return;
+            projects = projects.filter(item => item.id !== id);
+            saveProjects();
+            renderAll();
+            showToast(`Proyek "${p.title}" telah dihapus.`, 'info');
+        }
+
+        // --- TAB 3: PORTOFOLIO & PROGRES ---
+        function renderPortfolioTab() {
+            const active = projects.filter(p => p.status === 'Sedang Dikerjakan');
+            const done = projects.filter(p => p.status === 'Selesai');
+
+            document.getElementById('count-active-work').textContent = active.length;
+            document.getElementById('count-portfolio').textContent = done.length;
+
+            const activeList = document.getElementById('active-work-list');
+            if (active.length === 0) {
+                activeList.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
+                        Belum ada proyek yang sedang dikerjakan. Ambil proyek di tab <strong>Jelajahi Proyek (Sisi B)</strong>.
+                    </div>
+                `;
+            } else {
+                activeList.innerHTML = active.map(p => {
+                    const nextMs = p.milestones.find(m => m.status === 'Menunggu Dikerjakan');
+                    const waitingMs = p.milestones.filter(m => m.status === 'Menunggu Persetujuan').length;
+                    const doneMs = p.milestones.filter(m => m.status === 'Selesai').length;
+                    return `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-bold text-emerald-700">${p.umkmName}</span>
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${doneMs}/${p.milestones.length} selesai</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base mb-1">${p.title}</h4>
+                                <p class="text-xs text-slate-500">${waitingMs > 0 ? `${waitingMs} milestone menunggu persetujuan UMKM.` : 'Siap mengirim hasil milestone berikutnya.'}</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${nextMs ? `<button onclick="submitMilestone('${p.id}', '${nextMs.id}')" class="flex-1 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">Kirim Hasil ${nextMs.title.split(':')[0]}</button>` : ''}
+                                <button onclick="openMilestoneModal('${p.id}')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">Detail Milestone</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const portfolioList = document.getElementById('portfolio-list');
+            if (done.length === 0) {
+                portfolioList.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
+                        Belum ada proyek selesai. Portofolio akan terisi otomatis setelah UMKM menyetujui semua milestone.
+                    </div>
+                `;
+            } else {
+                portfolioList.innerHTML = done.map(p => {
+                    const meta = CATEGORY_META[p.category] || { icon: '🏆', gradient: 'from-emerald-600 to-teal-700' };
+                    return `
+                        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+                            <div class="h-24 bg-gradient-to-br ${meta.gradient} p-4 text-white flex items-end justify-between">
+                                <span class="text-3xl">${meta.icon}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/20 backdrop-blur">✓ Terverifikasi</span>
+                            </div>
+                            <div class="p-4">
+                                <p class="text-[11px] font-bold text-emerald-700 uppercase">${p.category} • ${p.umkmName}</p>
+                                <h4 class="font-bold text-slate-900 text-sm mt-1 mb-2">${p.title}</h4>
+                                <p class="text-xs text-slate-500 mb-3">${p.milestones.length} milestone tuntas • Nilai proyek ${formatRupiah(p.budget)}</p>
+                                <button onclick="openMilestoneModal('${p.id}')" class="w-full py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">Lihat Ringkasan</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // --- MODAL MILESTONE & PEMBAYARAN ---
+        function openMilestoneModal(projectId) {
+            const p = projects.find(item => item.id === projectId);
+            if (!p) return;
+
+            activeModalProjectId = projectId;
+            const meta = CATEGORY_META[p.category] || { icon: '💼', gradient: 'from-emerald-600 to-teal-700' };
+            document.getElementById('modal-header').className = `relative p-6 text-white rounded-t-3xl bg-gradient-to-br ${meta.gradient}`;
+            document.getElementById('modal-category').textContent = `${meta.icon} ${p.category}`;
+            const statusBadge = document.getElementById('modal-status-badge');
+            statusBadge.textContent = p.status;
+            statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-slate-800';
+
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-umkm').textContent = `UMKM: ${p.umkmName}`;
+            document.getElementById('modal-desc').textContent = p.description;
+
+            const totalAdminFee = p.milestones.reduce((sum, m) => sum + m.adminFee, 0);
+            document.getElementById('modal-budget').textContent = formatRupiah(p.budget);
+            document.getElementById('modal-admin-fee').textContent = formatRupiah(totalAdminFee);
+            document.getElementById('modal-total-umkm').textContent = formatRupiah(p.budget + totalAdminFee);
+
+            renderModalMilestones(p);
+
+            const modal = document.getElementById('milestone-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderModalMilestones(p) {
+            const container = document.getElementById('modal-milestones-list');
+            container.innerHTML = p.milestones.map(m => {
+                let badgeClass = 'bg-slate-100 text-slate-600';
+                if (m.status === 'Menunggu Persetujuan') badgeClass = 'bg-amber-100 text-amber-800';
+                if (m.status === 'Selesai') badgeClass = 'bg-emerald-100 text-emerald-800';
+
+                let actionBtn = '';
+                if (p.status === 'Sedang Dikerjakan' && m.status === 'Menunggu Dikerjakan') {
+                    actionBtn = `<button onclick="submitMilestone('${p.id}', '${m.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">Kirim Hasil Milestone</button>`;
+                } else if (m.status === 'Menunggu Persetujuan') {
+                    actionBtn = `<button onclick="approveMilestone('${p.id}', '${m.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white transition-colors">Setujui & Cairkan Milestone</button>`;
+                }
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <h5 class="font-bold text-slate-900 text-sm">${m.title}</h5>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${m.status}</span>
+                            </div>
+                            <p class="text-xs text-slate-500">
+                                Nilai: <strong>${formatRupiah(m.amount)}</strong> • Admin 5%: <strong class="text-emerald-700">${formatRupiah(m.adminFee)}</strong> • Dibayar UMKM: <strong>${formatRupiah(m.amount + m.adminFee)}</strong>
+                            </p>
+                        </div>
+                        <div class="shrink-0">${actionBtn}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const footer = document.getElementById('modal-footer-actions');
+            if (p.status === 'Terbuka') {
+                footer.innerHTML = `
+                    <button onclick="closeMilestoneModal()" class="sm:w-1/3 py-3 rounded-xl font-semibold text-sm border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">Tutup</button>
+                    <button onclick="takeProject('${p.id}')" class="sm:w-2/3 py-3 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-100 transition-colors">Ambil Proyek Ini (Mahasiswa)</button>
+                `;
+            } else {
+                footer.innerHTML = `
+                    <button onclick="closeMilestoneModal()" class="w-full py-3 rounded-xl font-semibold text-sm border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">Tutup</button>
+                `;
+            }
+        }
+
+        function closeMilestoneModal() {
+            const modal = document.getElementById('milestone-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeModalProjectId = null;
+        }
+
+        function takeProject(projectId) {
+            const p = projects.find(item => item.id === projectId);
+            if (!p) return;
+            p.status = 'Sedang Dikerjakan';
+            p.studentName = 'Mahasiswa (Anda)';
+            saveProjects();
+            renderAll();
+            openMilestoneModal(projectId);
+            showToast(`Berhasil mengambil proyek "${p.title}".`, 'success');
+        }
+
+        function submitMilestone(projectId, msId) {
+            const p = projects.find(item => item.id === projectId);
+            if (!p) return;
+            const ms = p.milestones.find(m => m.id === msId);
+            if (!ms) return;
+            ms.status = 'Menunggu Persetujuan';
+            saveProjects();
+            renderAll();
+            if (activeModalProjectId === projectId) openMilestoneModal(projectId);
+            showToast(`Hasil ${ms.title} dikirim! Menunggu persetujuan UMKM.`, 'info');
+        }
+
+        function approveMilestone(projectId, msId) {
+            const p = projects.find(item => item.id === projectId);
+            if (!p) return;
+            const ms = p.milestones.find(m => m.id === msId);
+            if (!ms) return;
+            ms.status = 'Selesai';
+
+            const allDone = p.milestones.every(m => m.status === 'Selesai');
+            if (allDone) {
+                p.status = 'Selesai';
+            }
+
+            saveProjects();
+            renderAll();
+            if (activeModalProjectId === projectId) openMilestoneModal(projectId);
+
+            if (allDone) {
+                showToast(`Semua milestone selesai! Proyek masuk ke Portofolio Mahasiswa.`, 'success');
+            } else {
+                showToast(`${ms.title} disetujui. Biaya admin ${formatRupiah(ms.adminFee)} tercatat.`, 'success');
+            }
+        }
+
+        // --- TAB 4: KALKULATOR BIAYA ADMIN ---
+        function updateCalculator() {
+            const budget = Number(document.getElementById('calc-budget').value || 0);
+            const steps = Number(document.getElementById('calc-steps').value || 1);
+            const perMs = Math.round(budget / steps);
+            const feePerMs = Math.round(perMs * 0.05);
+            const totalFee = feePerMs * steps;
+
+            document.getElementById('res-per-ms').textContent = formatRupiah(perMs);
+            document.getElementById('res-fee-per-ms').textContent = formatRupiah(feePerMs);
+            document.getElementById('res-total-fee').textContent = formatRupiah(totalFee);
+            document.getElementById('res-total-umkm').textContent = formatRupiah(budget + totalFee);
+        }
+
+        // --- TOAST ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                info: 'bg-slate-800 text-white',
+                error: 'bg-rose-600 text-white'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium animate-fade-in ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold shrink-0">${type === 'success' ? '✓' : 'i'}</span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // --- INISIALISASI ---
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCalculator();
+            switchTab('jelajahi');
+        });
+    </script>
+</body>
+</html>
